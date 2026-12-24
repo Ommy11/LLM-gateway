@@ -5,7 +5,7 @@ from fastapi import FastAPI, Request
 from redis.asyncio import Redis
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from app.api import health
+from app.api import chat, health
 from app.core.config import get_settings
 from app.core.logging import request_id, setup_logging
 
@@ -24,6 +24,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="LLM Gateway", version="0.1.0", lifespan=lifespan)
 app.include_router(health.router)
+app.include_router(chat.router)
 
 
 @app.middleware("http")
